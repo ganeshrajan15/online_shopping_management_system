@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Product | ShopZone</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h2>Edit Product</h2>
+
+        <p>Update the product details below.</p>
+
+        <form method="POST">
+
+            <input type="text"
+                   name="name"
+                   value="{{ product.name }}"
+                   placeholder="Product Name"
+                   required>
+
+            <textarea name="description"
+                      placeholder="Product Description"
+                      required>{{ product.description }}</textarea>
+
+            <input type="text"
+                   name="category"
+                   value="{{ product.category }}"
+                   placeholder="Category"
+                   required>
+
+            <input type="number"
+                   name="price"
+                   value="{{ product.price }}"
+                   placeholder="Price (₹)"
+                   min="0.01"
+                   step="0.01"
+                   required>
+
+            <input type="number"
+                   name="stock"
+                   value="{{ product.stock }}"
+                   placeholder="Available Stock"
+                   min="0"
+                   required>
+
+            <button type="submit">Update Product</button>
+
+        </form>
+
+        <br>
+
+        <a href="{{ url_for('product.view_products') }}">Back to Products</a>
+
+    </div>
+
+</body>
+</html>

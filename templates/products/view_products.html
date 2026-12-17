@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Products | ShopZone</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: block;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        /* NAVIGATION BAR */
+
+        .products-navbar {
+            background: #172337;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .products-navbar h2 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .products-navbar h2 span {
+            color: #ff9900;
+        }
+
+        .products-navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .products-container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* PAGE HEADING */
+
+        .products-heading {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .products-heading h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .products-heading p {
+            color: #666;
+        }
+
+        /* PRODUCT CARD */
+
+        .products-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        /* SEARCH BAR */
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .search-form {
+            display: flex;
+            width: 100%;
+            max-width: 850px;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-form input[type="text"] {
+            flex: 1 1 auto !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            height: 44px !important;
+            padding: 12px 16px !important;
+            border: 1px solid #ccc !important;
+            border-radius: 6px !important;
+            font-size: 16px !important;
+            outline: none;
+        }
+
+        .search-form input[type="text"]:focus {
+            border-color: #ff9900 !important;
+        }
+
+        .search-form button.search-button {
+            flex: 0 0 90px !important;
+            width: 90px !important;
+            min-width: 90px !important;
+            height: 38px !important;
+            padding: 0 !important;
+            background: #ff9900 !important;
+            color: #172337 !important;
+            border: none !important;
+            border-radius: 6px !important;
+            font-size: 13px !important;
+            font-weight: bold !important;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .search-form button.search-button:hover {
+            background: #e68a00 !important;
+        }
+
+        .clear-search {
+            display: inline-flex;
+            align-items: center;
+            color: #172337;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .search-results {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #172337;
+            color: white;
+            padding: 16px;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        tbody tr:hover {
+            background: #f8faff;
+        }
+
+        /* PRICE */
+
+        .price {
+            color: #13804b;
+            font-weight: bold;
+        }
+
+        /* STOCK QUANTITY */
+
+        .stock {
+            background: #e6f7ed;
+            color: #13804b;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* STOCK STATUS */
+
+        .stock-status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .in-stock {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .low-stock {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .out-stock {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* EDIT AND DELETE BUTTONS */
+
+        .edit-button,
+        .delete-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 85px;
+            height: 34px;
+            padding: 0;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+
+        .edit-button {
+            background: #ff9900;
+            color: #172337;
+            border: none;
+            margin-right: 5px;
+        }
+
+        .edit-button:hover {
+            background: #e68a00;
+        }
+
+        .delete-button {
+            background: #dc3545;
+            color: white;
+            border: none;
+        }
+
+        .delete-button:hover {
+            background: #b02a37;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons a {
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .add-button {
+            background: #ff9900;
+            color: #172337;
+        }
+
+        .back-button {
+            background: #172337;
+            color: white;
+        }
+
+        /* EMPTY PRODUCT MESSAGE */
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .products-navbar {
+                padding: 18px;
+            }
+
+            .products-container {
+                margin: 25px auto;
+            }
+
+            .products-card {
+                padding: 15px;
+            }
+
+            .search-form {
+                flex-wrap: nowrap;
+            }
+
+            .search-form button.search-button {
+                flex: 0 0 80px !important;
+                width: 80px !important;
+                min-width: 80px !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="products-navbar">
+
+        <h2>ShopZone<span>.</span></h2>
+
+        <div>
+            <a href="{{ url_for('auth.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- PRODUCTS SECTION -->
+
+    <main class="products-container">
+
+        <section class="products-heading">
+
+            <h1>All Products 🛍️</h1>
+
+            <p>Explore and manage products available in ShopZone.</p>
+
+        </section>
+
+
+        <section class="products-card">
+
+            <!-- SEARCH BAR -->
+
+            <div class="search-container">
+
+                <form method="GET"
+                      action="{{ url_for('product.view_products') }}"
+                      class="search-form">
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Search by product name or category..."
+                        value="{{ search }}"
+                    >
+
+                    <button type="submit" class="search-button">
+                        🔍 Search
+                    </button>
+
+                    {% if search %}
+                        <a href="{{ url_for('product.view_products') }}"
+                           class="clear-search">
+                            Clear
+                        </a>
+                    {% endif %}
+
+                </form>
+
+            </div>
+
+
+            {% if search %}
+
+                <div class="search-results">
+                    Search results for: <strong>{{ search }}</strong>
+                </div>
+
+            {% endif %}
+
+
+            {% if products %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock Quantity & Status</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in products %}
+
+                                <tr>
+
+                                    <td>{{ item.id }}</td>
+
+                                    <td>
+                                        <strong>{{ item.name }}</strong>
+                                    </td>
+
+                                    <td>{{ item.description }}</td>
+
+                                    <td>{{ item.category }}</td>
+
+                                    <td class="price">
+                                        ₹{{ "%.2f"|format(item.price) }}
+                                    </td>
+
+                                    <!-- STOCK MANAGEMENT -->
+
+                                    <td>
+
+                                        <span class="stock">
+                                            {{ item.stock }}
+                                        </span>
+
+                                        <br>
+
+                                        {% if item.stock == 0 %}
+
+                                            <span class="stock-status out-stock">
+                                                Out of Stock
+                                            </span>
+
+                                        {% elif item.stock <= 5 %}
+
+                                            <span class="stock-status low-stock">
+                                                Low Stock
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="stock-status in-stock">
+                                                In Stock
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <!-- EDIT AND DELETE -->
+
+                                    <td>
+
+                                        <a href="{{ url_for('product.edit_product', product_id=item.id) }}"
+                                           class="edit-button">
+                                            Edit
+                                        </a>
+
+                                        <form method="POST"
+                                              action="{{ url_for('product.delete_product', product_id=item.id) }}"
+                                              style="display: inline-block; margin: 0;"
+                                              onsubmit="return confirm('Are you sure you want to delete this product?');">
+
+                                            <button type="submit" class="delete-button">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-message">
+
+                    <h2>No Products Found</h2>
+
+                    <p>
+                        {% if search %}
+                            No products match your search. Try another name or category.
+                        {% else %}
+                            Start adding products to your ShopZone store.
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="action-buttons">
+
+                <a href="{{ url_for('product.add_product') }}"
+                   class="add-button">
+                    + Add New Product
+                </a>
+
+                <a href="{{ url_for('auth.dashboard') }}"
+                   class="back-button">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 ShopZone. All rights reserved.
+    </footer>
+
+</body>
+
+</html>
